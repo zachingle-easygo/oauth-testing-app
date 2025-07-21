@@ -9,7 +9,7 @@
 <body>
     <main>
         <h1>
-            The currently most viewed stream on Kick is:
+            The current most viewed stream on Kick is:
         </h1>
         <h2>
             <a id="stream-title" target="_blank"></a>
@@ -18,6 +18,10 @@
         <p>Category: <span id="category"></span></p>
         <div>
             <img id="thumbnail"/>
+        </div>
+        <a id="login-link" href="/auth/login">Login to view more info</a>
+        <div id="user-info" hidden>
+            You are logged in as <span id="user"></span>
         </div>
     </main>
 

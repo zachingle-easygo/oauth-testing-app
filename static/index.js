@@ -23,7 +23,23 @@ async function main() {
     updateMostViewedStreamElements(stream)
 }
 
+async function fetchUserInfo() {
+    const response = await fetch("/api/user")
+    return await response.json()
+}
+
+async function populateUserInfo() {
+    if (document.cookie.includes("loggedIn")) {
+        const userInfo = await fetchUserInfo()
+
+        document.getElementById('login-link').hidden = true
+        document.getElementById('user-info').hidden = false;
+        document.getElementById('user').textContent = `${userInfo.name} (${userInfo.email})`
+    }
+}
+
 (async () => {
+    populateUserInfo()
     while (true) {
         await main()
         await sleep(RETRY_FREQUENCY_MILLISECONDS)
